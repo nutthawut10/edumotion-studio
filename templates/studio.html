@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}สตูดิโอ · EduMotion{% endblock %}
+{% block content %}
+<div class="wrap" style="width:min(1280px, calc(100% - 24px))">
+  <div class="studio">
+    <section class="pane">
+      <h3>โปรเจกต์</h3>
+      <div class="project-list" id="project-list"></div>
+      <form id="new-project" onsubmit="event.preventDefault()">
+        <label>ชื่อคลิป<input name="title" required placeholder="เช่น หายใจเป็นจังหวะก่อนนอน"></label>
+        <label>ประเภท
+          <select name="content_type">
+            <option value="explainer">วิดีโออธิบาย</option>
+            <option value="podcast">พอดคาสต์</option>
+            <option value="coaching">โค้ชชิ่ง</option>
+            <option value="short_tip">ทิปสั้น</option>
+          </select>
+        </label>
+        <label>แหล่งที่มา
+          <select name="source_type" id="source-type">
+            <option value="topic_prompt">หัวข้อ</option>
+            <option value="url">ลิงก์</option>
+            <option value="text">ข้อความ</option>
+            <option value="pdf">PDF</option>
+            <option value="audio">ไฟล์เสียง</option>
+          </select>
+        </label>
+        <label>เนื้อหา<textarea name="source_text" id="source-text" placeholder="วางหัวข้อหรือบทความ"></textarea></label>
+        <label id="file-label" hidden>ไฟล์<input type="file" name="upload" id="upload"></label>
+        <button class="primary" id="create-project" type="button" style="margin-top:12px;width:100%">สร้างโปรเจกต์</button>
+        <p class="error" id="create-error"></p>
+      </form>
+    </section>
+    <section class="pane">
+      <h3>บททีละฉาก</h3>
+      <div class="row">
+        <div>
+          <label>โมเดลเขียนบท
+            <select id="llm-provider">
+              <option value="local">ตัวแบ่งบทในเครื่อง</option>
+              <option value="gemini">Gemini</option>
+              <option value="claude">Claude</option>
+              <option value="openai">OpenAI</option>
+            </select>
+          </label>
+        </div>
+        <div>
+          <label>เอนจินวิดีโอ<select id="video-engine"></select></label>
+        </div>
+      </div>
+      <p class="note" id="engine-note"></p>
+      <div id="scenes"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="ghost" type="button" id="make-script">สร้างบท</button>
+        <button class="ghost" type="button" id="save-scenes">บันทึกฉาก</button>
+        <button class="primary" type="button" id="render-btn">เรนเดอร์ MP4</button>
+      </div>
+      <p class="error" id="studio-error"></p>
+    </section>
+    <section class="pane">
+      <h3>ตัวอย่าง</h3>
+      <div class="seg" id="ratio-seg">
+        <button type="button" data-ratio="16:9" class="active">16:9</button>
+        <button type="button" data-ratio="9:16">9:16</button>
+        <button type="button" data-ratio="1:1">1:1</button>
+      </div>
+      <div class="canvas ratio-16-9" id="canvas" style="margin-top:12px"><span class="note">เลือกโปรเจกต์แล้วกดพรีวิวฉาก</span></div>
+      <audio id="voice" controls style="width:100%;margin-top:10px"></audio>
+      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+      <p class="note" id="step">ยังไม่เริ่มเรนเดอร์</p>
+      <video id="result" controls style="width:100%;margin-top:8px;border-radius:12px;display:none"></video>
+      <label>เสียงพากย์
+        <select id="voice-id">
+          <option value="th_female">ไทย หญิง</option>
+          <option value="th_male">ไทย ชาย</option>
+          <option value="en_female">อังกฤษ หญิง</option>
+          <option value="en_male">อังกฤษ ชาย</option>
+        </select>
+      </label>
+      <label>ซับไตเติล
+        <select id="subtitle-style">
+          <option value="minimal">บรรทัดล่างแบบเรียบ</option>
+          <option value="karaoke">ตัวใหญ่เน้นคำพูด</option>
+        </select>
+      </label>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/studio.js?v=6"></script>{% endblock %}

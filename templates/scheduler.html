@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}ตารางเผยแพร่ · EduMotion{% endblock %}
+{% block content %}
+<div class="wrap">
+  <p class="kicker">ตารางเวลา</p>
+  <h1>ตั้งคิวเผยแพร่ และฟีดพอดคาสต์</h1>
+  <p class="lede" id="feed-line"></p>
+  <div class="grid-2 section">
+    <form class="card" id="schedule-form">
+      <label>โปรเจกต์<select id="schedule-project" required></select></label>
+      <label>แพลตฟอร์ม
+        <select name="platform">
+          <option value="youtube">YouTube</option>
+          <option value="tiktok">TikTok</option>
+          <option value="facebook">Facebook Reels</option>
+          <option value="instagram">Instagram</option>
+          <option value="spotify_rss">RSS พอดคาสต์</option>
+        </select>
+      </label>
+      <label>เวลา<input type="datetime-local" name="scheduled_time" required></label>
+      <label>ชื่อโพสต์<input name="post_title" placeholder="เว้นไว้ได้ จะใช้ชื่อโปรเจกต์"></label>
+      <label>คำอธิบาย<textarea name="post_description" placeholder="ชวนกดติดตาม หรือวางลิงก์คอร์ส"></textarea></label>
+      <button class="primary" type="submit">ใส่เข้าคิว</button>
+      <p class="error" id="schedule-error"></p>
+    </form>
+    <div>
+      <div class="calendar" id="calendar"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/scheduler.js"></script>{% endblock %}

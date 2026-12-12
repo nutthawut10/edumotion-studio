@@ -1,0 +1,17 @@
+[Unit]
+Description=EduMotion Studio Celery worker
+After=network-online.target redis-server.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nutthawut10
+Group=www-data
+WorkingDirectory=/var/www/apps/edumotion
+EnvironmentFile=/var/www/apps/edumotion/.env
+ExecStart=/var/www/apps/edumotion/venv/bin/celery -A app.tasks.worker.celery_app worker --loglevel=info --concurrency=1
+Restart=always
+RestartSec=4
+
+[Install]
+WantedBy=multi-user.target

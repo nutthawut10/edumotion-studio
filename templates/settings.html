@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}ตั้งค่า · EduMotion{% endblock %}
+{% block content %}
+<div class="wrap">
+  <p class="kicker">บัญชี</p>
+  <h1>คีย์ส่วนตัวและรหัสผ่าน</h1>
+  <div class="grid-2 section">
+    <form class="card" id="key-form">
+      <h2>Bring your own key</h2>
+      <p class="note">คีย์ถูกเข้ารหัสก่อนเก็บ ไม่แสดงกลับมาบนหน้านี้</p>
+      <div id="key-status"></div>
+      <label>ผู้ให้บริการ
+        <select name="provider">
+          <option value="gemini">Gemini</option>
+          <option value="claude">Claude</option>
+          <option value="openai">OpenAI</option>
+          <option value="veo">Veo</option>
+          <option value="kling">Kling</option>
+          <option value="runway">Runway</option>
+          <option value="elevenlabs">ElevenLabs</option>
+        </select>
+      </label>
+      <label>คีย์<input name="api_key" type="password" minlength="8" required autocomplete="off"></label>
+      <button class="primary" type="submit">บันทึกคีย์</button>
+      <p class="error" id="key-error"></p>
+    </form>
+    <form class="card" id="password-form">
+      <h2>เปลี่ยนรหัสผ่าน</h2>
+      <label>รหัสเดิม<input name="current_password" type="password" required></label>
+      <label>รหัสใหม่<input name="new_password" type="password" minlength="8" required></label>
+      <button class="primary" type="submit">อัปเดต</button>
+      <p class="error" id="password-error"></p>
+      <label>เสียงเริ่มต้น
+        <select id="voice">
+          <option value="th_female">ไทย หญิง</option>
+          <option value="th_male">ไทย ชาย</option>
+          <option value="en_female">อังกฤษ หญิง</option>
+          <option value="en_male">อังกฤษ ชาย</option>
+        </select>
+      </label>
+      <button class="ghost" type="button" id="save-voice">บันทึกเสียง</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/settings.js"></script>{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}ภาพรวม · EduMotion{% endblock %}
+{% block content %}
+<div class="wrap">
+  <p class="kicker">ภาพรวม</p>
+  <h1>งานที่ผลิตได้ และต้นทุนที่จ่ายไป</h1>
+  <div class="metrics" id="metrics"></div>
+  <div class="grid-2 section">
+    <article class="card"><h2>จำนวนตามประเภท</h2><div class="chart-box"><canvas id="type-chart"></canvas></div></article>
+    <article class="card"><h2>ต้นทุนเทียบยอดวิว</h2><div class="chart-box"><canvas id="cost-chart"></canvas></div></article>
+  </div>
+  <article class="card section" id="health"></article>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="/static/js/charts.js"></script>
+{% endblock %}

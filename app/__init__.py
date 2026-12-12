@@ -1,0 +1,1 @@
+"""EduMotion Studio application package."""
